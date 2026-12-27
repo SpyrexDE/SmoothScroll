@@ -21,7 +21,11 @@ enum SCROLL_TYPE {
 #region Exported Variables
 @export_group("Mouse Wheel")
 ## Drag impact for one scroll input
-@export_range(0.0, 10.0, 0.01, "or_greater", "hide_slider") var speed: float = 1000.0
+@export_range(0.0, 10.0, 0.01, "or_greater", "hide_slider") var speed: float = 1000.0:
+	set(value):
+		speed = value
+		if input_handler:
+			input_handler.speed = value
 ## ScrollDamper for wheel scrolling
 @export var wheel_scroll_damper: ScrollDamper = ExpoScrollDamper.new()
 
@@ -29,9 +33,17 @@ enum SCROLL_TYPE {
 ## ScrollDamper for dragging
 @export var dragging_scroll_damper: ScrollDamper = ExpoScrollDamper.new()
 ## Allow dragging with mouse or not
-@export var drag_with_mouse: bool = true
+@export var drag_with_mouse: bool = true:
+	set(value):
+		drag_with_mouse = value
+		if input_handler:
+			input_handler.drag_with_mouse = value
 ## Allow dragging with touch or not
-@export var drag_with_touch: bool = true
+@export var drag_with_touch: bool = true:
+	set(value):
+		drag_with_touch = value
+		if input_handler:
+			input_handler.drag_with_touch = value
 
 @export_group("Container")
 ## Below this value, snap content to boundary
@@ -53,15 +65,31 @@ enum SCROLL_TYPE {
 @export var hide_scrollbar_over_time: bool = false:
 	set(val): hide_scrollbar_over_time = _set_hide_scrollbar_over_time(val)
 ## Time after scrollbar starts to fade out when 'hide_scrollbar_over_time' is true
-@export var scrollbar_hide_time: float = 5.0
+@export var scrollbar_hide_time: float = 5.0:
+	set(value):
+		scrollbar_hide_time = value
+		if scrollbar_animator:
+			scrollbar_animator.hide_time = value
 ## Fadein time for scrollbar when 'hide_scrollbar_over_time' is true
-@export var scrollbar_fade_in_time: float = 0.2
+@export var scrollbar_fade_in_time: float = 0.2:
+	set(value):
+		scrollbar_fade_in_time = value
+		if scrollbar_animator:
+			scrollbar_animator.fade_in_time = value
 ## Fadeout time for scrollbar when 'hide_scrollbar_over_time' is true
-@export var scrollbar_fade_out_time: float = 0.5
+@export var scrollbar_fade_out_time: float = 0.5:
+	set(value):
+		scrollbar_fade_out_time = value
+		if scrollbar_animator:
+			scrollbar_animator.fade_out_time = value
 
 @export_group("Input")
 ## If true sets the input event as handled with set_input_as_handled()
-@export var handle_input: bool = true
+@export var handle_input: bool = true:
+	set(value):
+		handle_input = value
+		if input_handler:
+			input_handler.handle_input = value
 ## If true, automatically sets child Control nodes' mouse_filter to MOUSE_FILTER_PASS
 ## to ensure smooth scrolling works properly.
 @export var override_mouse_filters: bool = true:
